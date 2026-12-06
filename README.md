@@ -1,6 +1,6 @@
 # Hak Chhayhour – Portfolio
 
-IT Support & POS Setup portfolio.
+IT & Service Engineering (POS System) 
 
 - `index.html` – the page
 - `css/style.css` – styles (supports light and dark mode)
