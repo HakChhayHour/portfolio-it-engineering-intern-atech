@@ -26,6 +26,21 @@ img,video{max-width:100%;display:block}
 .hero p{margin:4px 0;color:#e8edf3}
 .hero .contact{font-size:.92rem;opacity:.9}
 .hero .contact a{color:#fff}
+/* PROFILE PHOTO */
+.id{display:flex;align-items:flex-end;gap:20px}
+.avatar{
+  width:clamp(96px,18vw,160px);
+  aspect-ratio:1;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center top;
+  border:3px solid #fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.4);
+  flex:none;
+}
+@media (max-width:520px){
+  .id{flex-direction:column;align-items:flex-start;gap:12px}
+}
 .months{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
 .mbtn{appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center;font:inherit;text-decoration:none;display:block}
 .mbtn:hover,.mbtn:focus-visible{background:rgba(255,255,255,.28);outline:none}
@@ -76,10 +91,16 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 <header class="hero" id="top">
  <div class="hero-inner">
 
-  <span class="badge">Probation 28.09.2026 – 28.12.2026</span>
-  <h1>HAK CHHAYHOUR</h1>
-  <p><b>IT &amp; Service Engineering</b> · Portfolio</p>
-  <p class="contact">078 201 054 · <a href="mailto:hakchhayhour2@gmail.com">hakchhayhour2@gmail.com</a> · Telegram: @hakchhayhour · Phnom Penh, Cambodia</p>
+  <div class="id">
+   <img class="avatar" src="images/Profile%20CV.png" alt="Hak Chhayhour">
+   <div class="id-text">
+    <span class="badge">Probation 28.09.2026 – 28.12.2026</span>
+    <h1>HAK CHHAYHOUR</h1>
+    <p><b>IT &amp; Service Engineering</b> · Portfolio</p>
+    <p class="contact">078 201 054 · <a href="mailto:hakchhayhour2@gmail.com">hakchhayhour2@gmail.com</a> · Telegram: @hakchhayhour · Phnom Penh, Cambodia</p>
+   </div>
+  </div>
+
   <p style="margin-top:18px;font-weight:600">Choose a month to see my work</p>
   <nav class="months" aria-label="Choose month">
    <a class="mbtn" href="#month-9"  data-m="9"><b>09</b><span>September</span><small>Probation start</small></a>
