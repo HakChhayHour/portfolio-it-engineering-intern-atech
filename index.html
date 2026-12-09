@@ -4,65 +4,307 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hak Chhayhour – Portfolio</title>
-<link rel="stylesheet" href="css/style.css">
+<meta name="description" content="Portfolio of Hak Chhayhour, IT & Service Engineering Intern: POS setup and maintenance projects, organised by month (Sep–Dec 2026).">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1b1f27;--muted:#5d6676;--accent:#0f766e;--accent2:#14b8a6;--line:#e3e6ec}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171b22;--text:#eceff4;--muted:#9aa4b5;--line:#272d38}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+img,video{max-width:100%;display:block}
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;
+ background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.25) 35%,rgba(0,0,0,.85) 100%),url("images/hero-dream-cafe.jpg") center/cover no-repeat;padding:24px 20px 36px}
+.hero-inner{max-width:980px;margin:0 auto;width:100%}
+.badge{display:inline-block;background:rgba(20,184,166,.9);padding:4px 12px;border-radius:99px;font-size:.8rem;font-weight:600;letter-spacing:.03em}
+.hero h1{margin:14px 0 4px;font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;letter-spacing:.01em}
+.hero p{margin:4px 0;color:#e8edf3}
+.hero .contact{font-size:.92rem;opacity:.9}
+.hero .contact a{color:#fff}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px}
+.mbtn{appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;border-radius:14px;padding:12px 8px;cursor:pointer;text-align:center;font:inherit;text-decoration:none;display:block}
+.mbtn:hover,.mbtn:focus-visible{background:rgba(255,255,255,.28);outline:none}
+.mbtn b{display:block;font-size:1.5rem;line-height:1.1}
+.mbtn span{font-size:.8rem;opacity:.9}
+.mbtn small{display:block;font-size:.7rem;opacity:.75;margin-top:2px}
+/* STICKY NAV */
+.nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav-inner{max-width:980px;margin:0 auto;display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+.tab{flex:1;min-width:92px;text-align:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+/* CONTENT */
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+.month{display:none}.month.show{display:block}
+.month h2{font-size:1.6rem;margin:6px 0 2px}
+.month .sub{color:var(--muted);margin:0 0 20px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:22px}
+.proj h3{margin:0 0 2px;font-size:1.3rem}
+.proj h4{margin:0 0 10px;color:var(--accent);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.meta b{color:var(--text)}
+.proj ul{padding-left:20px;margin:8px 0 14px}
+.proj li{margin:3px 0}
+.step{margin:22px 0 0}
+.step h5{margin:0 0 8px;font-size:1.02rem;display:flex;gap:8px;align-items:center}
+.step h5 i{font-style:normal;background:var(--accent);color:#fff;border-radius:99px;min-width:26px;height:26px;display:inline-grid;place-items:center;font-size:.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+figure{margin:0}
+figure img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;background:#222}
+figure.wide img{aspect-ratio:4/3}
+figcaption{font-size:.8rem;color:var(--muted);margin-top:4px}
+.hero-shot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 4px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+video{width:100%;border-radius:10px;background:#000;max-height:520px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.skills span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.85rem}
+footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.9rem}
+/* LIGHTBOX */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
+#lb.on{display:flex}#lb img{max-height:94vh;max-width:96vw;object-fit:contain;border-radius:6px}
+@media (max-width:520px){.months{gap:6px}.mbtn{padding:10px 4px}.mbtn b{font-size:1.25rem}.mbtn small{display:none}}
+</style>
 </head>
 <body>
-<header><div class="wrap top"><div><h1>HAK CHHAYHOUR</h1><div class="sub">PORTFOLIO | IT &amp; Service Enginerring</div>
-<div class="contact">078 201 054 | hakchhayhour2@gmail.com | Telegram: @hakchhayhour<br>Phnom Penh, Cambodia</div></div>
-<img src="images/profile.png" alt="Hak Chhayhour"></div></header>
-<main class="wrap">
-<h2>Project 1: Daon Korean Cafe</h2>
-<div class="card"><h3>POS Hardware &amp; New System Setup</h3>
-<div class="meta"><div><b>Client:</b> Daon Korean Cafe, Phnom Penh</div><div><b>Company:</b> ATech Group Co., Ltd</div>
-<div><b>My role:</b> IT &amp; Service Engineering Intern</div><div><b>Year:</b> 11.11.2026</div></div>
-<b>What I did:</b><ul>
-  <li>Set up POS hardware: POS terminal, receipt printer, and cash drawer.</li>
-  <li>Set up the new POS system and connected the devices.</li>
-  <li>Tested the POS screen to make sure it was ready to use.</li>
-  <li>Fixed a printer problem caused by a wrong IP address between the Bar and Cook printers.</li>
-  <li>Trained the cafe’s cashiers to use the new POS system.</li></ul></div>
-<h2>The client site</h2>
-  <figure><img class="hero" src="images/daon-cafe.jpg" alt="Daon Korean Cafe"><figcaption>Daon Korean Cafe, Phnom Penh: site of the POS hardware and system setup.</figcaption></figure>
-<h2>On-site work</h2><div class="grid">
-  <figure><img src="images/daon-work-1.jpg" alt="Unpacking and preparing the POS equipment on site." loading="lazy"><figcaption>Unpacking and preparing the POS equipment on site.</figcaption></figure>
-  <figure><img src="images/daon-work-2.jpg" alt="Preparing the cash drawer and receipt printer." loading="lazy"><figcaption>Preparing the cash drawer and receipt printer.</figcaption></figure>
-  <figure><img src="images/daon-work-3.jpg" alt="Configuring the system on a laptop with the receipt printer connected." loading="lazy"><figcaption>Configuring the system on a laptop with the receipt printer connected.</figcaption></figure>
-  <figure><img src="images/daon-work-4.jpg" alt="Checking the Poswell POS terminal running DINEX Restaurant POS." loading="lazy"><figcaption>Checking the Poswell POS terminal running DINEX Restaurant POS.</figcaption></figure>
-  <figure><img src="images/daon-work-5.jpg" alt="Testing the POS touchscreen order screen." loading="lazy"><figcaption>Testing the POS touchscreen order screen.</figcaption></figure>
-  <figure><img src="images/daon-work-6.jpg" alt="Setting up the POS terminal at the cashier counter." loading="lazy"><figcaption>Setting up the POS terminal at the cashier counter.</figcaption></figure>
-  <figure><img src="images/daon-work-7.jpg" alt="Setting up the POS hardware at the counter." loading="lazy"><figcaption>Setting up the POS hardware at the counter.</figcaption></figure></div>
-<h2>Videos</h2><div class="grid">
-  <figure><video controls playsinline preload="metadata" poster="images/video-1-poster.jpg" src="videos/video-1.mp4"></video><figcaption>Working on the POS setup at the counter.</figcaption></figure>
-  <figure><video controls playsinline preload="metadata" poster="images/video-2-poster.jpg" src="videos/video-2.mp4"></video><figcaption>Unpacking the cash drawer on site.</figcaption></figure></div>
-<h2>Project 2: So’ Place Restaurant</h2>
-<div class="card"><h3>System Maintenance &amp; Hardware Replacement</h3>
-<div class="meta"><div><b>Client:</b> So’ Place Restaurant</div><div><b>Company:</b> ATech Group Co., Ltd</div>
-<div><b>My role:</b> IT &amp; Service Engineering Intern</div><div><b>Year:</b> 14.11.2026</div></div>
-<b>What I did:</b><ul>
-  <li>Carried out system maintenance so the POS runs smoothly.</li>
-  <li>Replaced hardware (adaptor) so the system keeps running smoothly.</li></ul></div>
-<h2>On-site work</h2><div class="grid">
-  <figure><img src="images/so-place-1.jpg" alt="Replacing the adaptor and checking the cables at the counter." loading="lazy"><figcaption>Replacing the adaptor and checking the cables at the counter.</figcaption></figure>
-  <figure><img src="images/so-place-2.jpg" alt="POS terminal at the restaurant counter during system maintenance." loading="lazy"><figcaption>POS terminal at the restaurant counter during system maintenance.</figcaption></figure>
-  <figure><img src="images/so-place-3.jpg" alt="POS station with receipt printer and cash drawer at the cashier counter." loading="lazy"><figcaption>POS station with receipt printer and cash drawer at the cashier counter.</figcaption></figure></div>
-<h2>Project 3: Monthly Onsite Maintenance Checklist</h2>
-<div class="card"><h3>Monthly Onsite Maintenance Checklist</h3>
-<div class="meta"><div><b>Client:</b> Restaurant &amp; cafe outlets (DINEX POS)</div><div><b>Company:</b> ATech Group Co., Ltd</div>
-<div><b>My role:</b> IT &amp; Service Engineering Intern</div><div><b>Period:</b> October – December 2026</div></div>
-<b>What I did:</b><ul>
-  <li>Visited 8+ outlets onsite to complete the monthly maintenance checklist.</li>
-  <li>Checked POS computers, printers, network connection, UPS, and cables.</li>
-  <li>Cleared temporary and prefetch files, ran Disk Cleanup, and checked free disk space.</li>
-  <li>Tested receipt printers (test page and IP port settings) and the connection to the central server.</li>
-  <li>Logged each visit in the team case log and reported it as done in the operations group.</li></ul></div>
-<h2>On-site work</h2><div class="grid sq">
-  <figure><img src="images/checklist-1.jpg" alt="Outlet POS station: screen, cash drawer, and receipt printer." loading="lazy"><figcaption>Outlet POS station: screen, cash drawer, and receipt printer.</figcaption></figure>
-  <figure><img src="images/checklist-2.jpg" alt="Checking the system on a laptop at an outlet." loading="lazy"><figcaption>Checking the system on a laptop at an outlet.</figcaption></figure>
-  <figure><img src="images/checklist-3.jpg" alt="Checking network equipment and cables in the cabinet." loading="lazy"><figcaption>Checking network equipment and cables in the cabinet.</figcaption></figure>
-  <figure><img src="images/checklist-4.jpg" alt="Printing a test page to check the receipt printer." loading="lazy"><figcaption>Printing a test page to check the receipt printer.</figcaption></figure>
-  <figure><img src="images/checklist-5.jpg" alt="Checking free disk space on the POS computer." loading="lazy"><figcaption>Checking free disk space on the POS computer.</figcaption></figure>
-  <figure><img src="images/checklist-6.jpg" alt="Running Disk Cleanup to remove unnecessary files." loading="lazy"><figcaption>Running Disk Cleanup to remove unnecessary files.</figcaption></figure></div>
-<h2>Skills shown in these projects</h2><div class="chips"><span>POS hardware setup</span><span>POS software setup</span><span>Windows 10 configuration</span><span>Receipt printer &amp; cash drawer</span><span>Device and network connection</span><span>Cashier training</span><span>Printer IP troubleshooting</span><span>System maintenance</span><span>Hardware replacement</span><span>Preventive maintenance</span><span>Network &amp; printer checks</span><span>Disk cleanup &amp; file clean-up</span><span>On-site support</span><span>Troubleshooting</span><span>Teamwork on site</span></div>
+
+<header class="hero" id="top">
+ <div class="hero-inner">
+  <span class="badge">Probation 28.09.2026 – 28.12.2026</span>
+  <h1>HAK CHHAYHOUR</h1>
+  <p><b>IT &amp; Service Engineering</b> · Portfolio</p>
+  <p class="contact">078 201 054 · <a href="mailto:hakchhayhour2@gmail.com">hakchhayhour2@gmail.com</a> · Telegram: @hakchhayhour · Phnom Penh, Cambodia</p>
+  <p style="margin-top:18px;font-weight:600">Choose a month to see my work</p>
+  <nav class="months" aria-label="Choose month">
+   <a class="mbtn" href="#month-9"  data-m="9"><b>09</b><span>September</span><small>Probation start</small></a>
+   <a class="mbtn" href="#month-10" data-m="10"><b>10</b><span>October</span><small>1 project</small></a>
+   <a class="mbtn" href="#month-11" data-m="11"><b>11</b><span>November</span><small>2 projects</small></a>
+   <a class="mbtn" href="#month-12" data-m="12"><b>12</b><span>December</span><small>2 projects</small></a>
+  </nav>
+ </div>
+</header>
+
+<div class="nav" id="nav">
+ <div class="nav-inner">
+  <a class="tab" href="#month-9"  data-m="9">Month 9</a>
+  <a class="tab" href="#month-10" data-m="10">Month 10</a>
+  <a class="tab" href="#month-11" data-m="11">Month 11</a>
+  <a class="tab" href="#month-12" data-m="12">Month 12</a>
+ </div>
+</div>
+
+<main>
+
+<!-- ============ MONTH 9 ============ -->
+<section class="month" id="month-9">
+ <h2>Month 9 · September 2026</h2>
+ <p class="sub">Probation started on 28.09.2026.</p>
+ <div class="empty">No project recorded for this month yet.<br>Projects from October to December are in the other tabs.</div>
+</section>
+
+<!-- ============ MONTH 10 ============ -->
+<section class="month" id="month-10">
+ <h2>Month 10 · October 2026</h2>
+ <p class="sub">1 project</p>
+
+ <article class="proj">
+  <h3>Monthly Onsite Maintenance Checklist</h3>
+  <h4>Preventive maintenance for restaurant &amp; cafe outlets</h4>
+  <div class="meta"><span><b>Client:</b> Restaurant &amp; cafe outlets (DINEX POS)</span><span><b>Company:</b> ATech Group Co., Ltd</span><span><b>My role:</b> IT &amp; Service Engineering Intern</span><span><b>Period:</b> October – December 2026</span></div>
+  <p><b>What I did:</b></p>
+  <ul>
+   <li>Visited 8+ outlets onsite to complete the monthly maintenance checklist.</li>
+   <li>Checked POS computers, printers, network connection, UPS, and cables.</li>
+   <li>Cleared temporary and prefetch files, ran Disk Cleanup, and checked free disk space.</li>
+   <li>Tested receipt printers (test page and IP port settings) and the connection to the central server.</li>
+   <li>Logged each visit in the team case log and reported it as done in the operations group.</li>
+  </ul>
+  <div class="grid">
+   <figure><img loading="lazy" src="images/checklist-1.jpg" alt=""><figcaption>Outlet POS station: screen, cash drawer, and receipt printer.</figcaption></figure>
+   <figure><img loading="lazy" src="images/checklist-2.jpg" alt=""><figcaption>Checking the system on a laptop at an outlet.</figcaption></figure>
+   <figure><img loading="lazy" src="images/checklist-3.jpg" alt=""><figcaption>Checking network equipment and cables in the cabinet.</figcaption></figure>
+   <figure><img loading="lazy" src="images/checklist-4.jpg" alt=""><figcaption>Printing a test page to check the receipt printer.</figcaption></figure>
+   <figure><img loading="lazy" src="images/checklist-5.jpg" alt=""><figcaption>Checking free disk space on the POS computer.</figcaption></figure>
+   <figure><img loading="lazy" src="images/checklist-6.jpg" alt=""><figcaption>Running Disk Cleanup to remove unnecessary files.</figcaption></figure>
+  </div>
+  <div class="note">This checklist started in October and continues every month until December.</div>
+ </article>
+</section>
+
+<!-- ============ MONTH 11 ============ -->
+<section class="month" id="month-11">
+ <h2>Month 11 · November 2026</h2>
+ <p class="sub">2 projects</p>
+
+ <article class="proj">
+  <h3>Project: Daon Korean Cafe</h3>
+  <h4>POS Hardware &amp; New System Setup</h4>
+  <div class="meta"><span><b>Date:</b> 11.11.2026</span><span><b>Client:</b> Daon Korean Cafe, Phnom Penh</span><span><b>Company:</b> ATech Group Co., Ltd</span><span><b>My role:</b> IT &amp; Service Engineering Intern</span></div>
+  <p><b>What I did:</b></p>
+  <ul>
+   <li>Set up POS hardware: POS terminal, receipt printer, and cash drawer.</li>
+   <li>Set up the new POS system and connected the devices.</li>
+   <li>Tested the POS screen to make sure it was ready to use.</li>
+   <li>Fixed a printer problem caused by a wrong IP address between the Bar and Cook printers.</li>
+   <li>Trained the cafe’s cashiers to use the new POS system.</li>
+  </ul>
+  <div class="grid">
+   <figure class="wide"><img loading="lazy" src="images/daon-cafe.jpg" alt=""><figcaption>Daon Korean Cafe, Phnom Penh: site of the POS setup.</figcaption></figure>
+   <figure><img loading="lazy" src="images/daon-work-1.jpg" alt=""><figcaption>Unpacking and preparing the POS equipment on site.</figcaption></figure>
+   <figure><img loading="lazy" src="images/daon-work-2.jpg" alt=""><figcaption>Preparing the cash drawer and receipt printer.</figcaption></figure>
+   <figure><img loading="lazy" src="images/daon-work-3.jpg" alt=""><figcaption>Configuring the system on a laptop with the receipt printer connected.</figcaption></figure>
+   <figure><img loading="lazy" src="images/daon-work-4.jpg" alt=""><figcaption>Checking the Poswell POS terminal running DINEX Restaurant POS.</figcaption></figure>
+   <figure><img loading="lazy" src="images/daon-work-5.jpg" alt=""><figcaption>Testing the POS touchscreen order screen.</figcaption></figure>
+   <figure><img loading="lazy" src="images/daon-work-6.jpg" alt=""><figcaption>Setting up the POS terminal at the cashier counter.</figcaption></figure>
+   <figure><img loading="lazy" src="images/daon-work-7.jpg" alt=""><figcaption>Setting up the POS hardware at the counter.</figcaption></figure>
+  </div>
+  <div class="videos">
+   <figure><video controls preload="none" playsinline poster="images/video-1-poster.jpg" src="videos/video-1.mp4"></video><figcaption>Working on the POS setup at the counter.</figcaption></figure>
+   <figure><video controls preload="none" playsinline poster="images/video-2-poster.jpg" src="videos/video-2.mp4"></video><figcaption>Unpacking the cash drawer on site.</figcaption></figure>
+  </div>
+ </article>
+
+ <article class="proj">
+  <h3>Project: So’ Place Restaurant</h3>
+  <h4>System Maintenance &amp; Hardware Replacement</h4>
+  <div class="meta"><span><b>Date:</b> 14.11.2026</span><span><b>Client:</b> So’ Place Restaurant</span><span><b>Company:</b> ATech Group Co., Ltd</span><span><b>My role:</b> IT &amp; Service Engineering Intern</span></div>
+  <p><b>What I did:</b></p>
+  <ul>
+   <li>Carried out system maintenance so the POS runs smoothly.</li>
+   <li>Replaced hardware (adaptor) so the system keeps running smoothly.</li>
+  </ul>
+  <div class="grid">
+   <figure><img loading="lazy" src="images/so-place-1.jpg" alt=""><figcaption>Replacing the adaptor and checking the cables at the counter.</figcaption></figure>
+   <figure><img loading="lazy" src="images/so-place-2.jpg" alt=""><figcaption>POS terminal at the restaurant counter during system maintenance.</figcaption></figure>
+   <figure><img loading="lazy" src="images/so-place-3.jpg" alt=""><figcaption>POS station with receipt printer and cash drawer at the cashier counter.</figcaption></figure>
+  </div>
+ </article>
+
+ <div class="note">The Monthly Onsite Maintenance Checklist also continued this month (see Month 10).</div>
+</section>
+
+<!-- ============ MONTH 12 ============ -->
+<section class="month" id="month-12">
+ <h2>Month 12 · December 2026</h2>
+ <p class="sub">2 projects</p>
+
+ <article class="proj">
+  <h3>Project: Dream Cafe</h3>
+  <h4>Set Up New Data System</h4>
+  <div class="meta"><span><b>Date:</b> 08.12.2026</span><span><b>Client:</b> Dream Cafe</span><span><b>Company:</b> ATech Group Co., Ltd</span><span><b>My role:</b> IT &amp; Service Engineering Intern</span></div>
+  <p><b>What I did:</b></p>
+  <ul>
+   <li>Backed up the data and exported reports.</li>
+   <li>Set up a new Windows and updated Windows.</li>
+   <li>Installed IIS and SQL Server.</li>
+   <li>Restored the new data.</li>
+   <li>Hosted the Admin, API, and Second Display.</li>
+   <li>Installed the Dinex POS system on the POS.</li>
+   <li>Set up the POS IP address and bound the port.</li>
+  </ul>
+
+  <div class="hero-shot">
+   <figure class="wide"><img src="images/dream/store-front.jpg" alt="" style="aspect-ratio:3/4"><figcaption>Dream Cafe storefront.</figcaption></figure>
+   <figure class="wide"><img src="images/dream/cafe-inside-1.jpg" alt="" style="aspect-ratio:3/4"><figcaption>Inside Dream Cafe.</figcaption></figure>
+   <figure class="wide"><img src="images/dream/me-at-counter.jpg" alt="" style="aspect-ratio:3/4"><figcaption>Working at the POS counter.</figcaption></figure>
+  </div>
+
+  <div class="step"><h5><i>1</i> Back up data &amp; export report</h5>
+   <div class="grid"><figure><img loading="lazy" src="images/dream/export-report.jpg" alt=""><figcaption>Exporting the report from the system.</figcaption></figure></div></div>
+
+  <div class="step"><h5><i>2</i> Set up new Windows &amp; update Windows</h5>
+   <div class="grid">
+    <figure><img loading="lazy" src="images/dream/boot-window.jpg" alt=""><figcaption>Booting the new Windows.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/update-window.jpg" alt=""><figcaption>Updating Windows.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/install-fonts.jpg" alt=""><figcaption>Installing fonts.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/download-chrome.jpg" alt=""><figcaption>Installing Chrome.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/download-anydesk.jpg" alt=""><figcaption>Installing AnyDesk for remote support.</figcaption></figure>
+   </div></div>
+
+  <div class="step"><h5><i>3</i> Install IIS and SQL</h5>
+   <div class="grid">
+    <figure><img loading="lazy" src="images/dream/install-iis.jpg" alt=""><figcaption>Installing IIS.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/download-sql.jpg" alt=""><figcaption>Downloading SQL Server.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/setup-sql.jpg" alt=""><figcaption>Setting up SQL Server.</figcaption></figure>
+   </div></div>
+
+  <div class="step"><h5><i>4</i> Restore new data</h5>
+   <div class="grid"><figure class="wide"><img loading="lazy" src="images/dream/restore-data.jpg" alt=""><figcaption>Checking the data in SQL Server Management Studio.</figcaption></figure></div></div>
+
+  <div class="step"><h5><i>5</i> Hosting Admin, API and Second Display</h5>
+   <div class="grid"><figure><img loading="lazy" src="images/dream/hosting.jpg" alt=""><figcaption>Hosting Admin, API, and Second Display.</figcaption></figure></div></div>
+
+  <div class="step"><h5><i>6</i> Install Dinex POS system on POS</h5>
+   <div class="grid">
+    <figure><img loading="lazy" src="images/dream/dinex-1.jpg" alt=""><figcaption>Dinex setup: connection configure.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/dinex-2.jpg" alt=""><figcaption>Dinex setup: select company and outlet.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/dinex-3.jpg" alt=""><figcaption>Dinex setup: POS configure.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/dinex-4.jpg" alt=""><figcaption>Dinex setup: printer configure.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/cashier-driver.jpg" alt=""><figcaption>Installing the cashier printer driver.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/print-test.jpg" alt=""><figcaption>Print test after the driver setup.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/receipt-template.jpg" alt=""><figcaption>Changing the receipt template.</figcaption></figure>
+   </div></div>
+
+  <div class="step"><h5><i>7</i> Set up POS IP &amp; bind port</h5>
+   <div class="grid">
+    <figure><img loading="lazy" src="images/dream/pos-ip.jpg" alt=""><figcaption>Setting the POS IP address.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/bound-port-1.jpg" alt=""><figcaption>Binding the port.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/bound-port-2.jpg" alt=""><figcaption>Port settings checked.</figcaption></figure>
+   </div></div>
+
+  <div class="step"><h5><i>8</i> Testing &amp; go live</h5>
+   <div class="grid">
+    <figure><img loading="lazy" src="images/dream/cashier-test.jpg" alt=""><figcaption>Testing with the cashier starting the shift after clearing test data.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/cashier-live.jpg" alt=""><figcaption>The cashier starts working after my task is done.</figcaption></figure>
+    <figure><img loading="lazy" src="images/dream/me-working.jpg" alt=""><figcaption>On site at Dream Cafe.</figcaption></figure>
+   </div></div>
+
+  <div class="videos">
+   <figure><video controls preload="none" playsinline src="videos/dream-video-1.mp4"></video><figcaption>Dream Cafe setup video 1.</figcaption></figure>
+   <figure><video controls preload="none" playsinline src="videos/dream-video-2.mp4"></video><figcaption>Dream Cafe setup video 2.</figcaption></figure>
+  </div>
+ </article>
+
+ <div class="note">The Monthly Onsite Maintenance Checklist continues through December (see Month 10).</div>
+</section>
+
+<section class="skills-wrap" style="margin-top:10px">
+ <h3>Skills shown in these projects</h3>
+ <div class="skills">
+  <span>POS hardware setup</span><span>POS software setup</span><span>Windows 10 configuration</span><span>Windows update &amp; setup</span><span>IIS installation</span><span>SQL Server setup</span><span>Data backup &amp; restore</span><span>Hosting Admin / API</span><span>Receipt printer &amp; cash drawer</span><span>IP &amp; port configuration</span><span>Device and network connection</span><span>Cashier training</span><span>Printer IP troubleshooting</span><span>System maintenance</span><span>Hardware replacement</span><span>Preventive maintenance</span><span>Disk cleanup</span><span>On-site support</span><span>Troubleshooting</span><span>Teamwork on site</span>
+ </div>
+</section>
 </main>
-<footer>Certificates and full CV available on request.</footer>
-</body></html>
+
+<footer>Certificates and full CV available on request. · <a href="#top" style="color:var(--accent)">Back to top</a></footer>
+
+<div id="lb"><img alt=""></div>
+
+<script>
+(function(){
+  var months=["9","10","11","12"];
+  function show(m,scroll){
+    if(months.indexOf(m)<0)return;
+    months.forEach(function(x){
+      document.getElementById("month-"+x).classList.toggle("show",x===m);
+    });
+    document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("active",t.dataset.m===m)});
+    if(scroll){var n=document.getElementById("nav");window.scrollTo({top:n.offsetTop,behavior:"smooth"});}
+  }
+  function fromHash(scroll){
+    var m=(location.hash.match(/^#month-(\d+)$/)||[])[1];
+    show(m||"12",scroll&&!!m);
+  }
+  window.addEventListener("hashchange",function(){fromHash(true)});
+  fromHash(false);
+  var lb=document.getElementById("lb"),lbi=lb.querySelector("img");
+  document.addEventListener("click",function(e){
+    var t=e.target;
+    if(t.tagName==="IMG"&&t.closest("figure")){lbi.src=t.src;lb.classList.add("on")}
+    else if(lb.contains(t)||t===lb){lb.classList.remove("on")}
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")});
+})();
+</script>
+</body>
+</html>
