@@ -28,3 +28,19 @@ figcaption{font-size:13px;margin-top:6px;opacity:.85}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{background:var(--card);border:1px solid var(--tan);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
 footer{text-align:center;font-size:13px;opacity:.8;padding:0 20px 28px}
+.hero-inner {
+  max-width:980px;
+  margin:0 auto;
+  width:100%;
+  position:relative;
+}
+
+.hero-profile {
+  width:150px;
+  height:150px;
+  object-fit:cover;
+  border-radius:18px;
+  position:absolute;
+  top:0;
+  right:0;
+}
