@@ -1,0 +1,30 @@
+:root{--bg:#FBF6EE;--card:#F1E4D2;--ink:#2B1D14;--head:#3E2A1E;--accent:#9A5B2E;--tan:#E2C9A8;--on-head:#FFFFFF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1510;--card:#33241A;--ink:#F3E7D8;--head:#120C08;--accent:#D49A63;--tan:#6B4A33}}
+:root[data-theme="dark"]{--bg:#1E1510;--card:#33241A;--ink:#F3E7D8;--head:#120C08;--accent:#D49A63;--tan:#6B4A33}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:var(--head);color:var(--on-head);padding:28px 20px}
+.wrap{max-width:980px;margin:0 auto}
+.top{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(26px,5vw,38px);letter-spacing:.5px}
+.sub{color:var(--tan);font-weight:700;letter-spacing:1.5px;font-size:13px;margin:4px 0 10px}
+.contact{font-size:14px;opacity:.95}
+header img{width:96px;height:96px;border-radius:50%;border:3px solid var(--accent)}
+main{padding:8px 20px 40px}
+h2{font-size:16px;letter-spacing:1px;text-transform:uppercase;margin:32px 0 12px;padding-left:12px;border-left:5px solid var(--accent)}
+.card{background:var(--card);border-radius:14px;padding:18px 20px}
+.card h3{margin:0 0 8px;font-size:22px;color:var(--accent)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 20px;margin-bottom:10px;font-size:15px}
+.card ul{margin:6px 0 0;padding-left:20px}
+.hero{width:100%;border-radius:14px;display:block}
+figure{margin:0}
+figcaption{font-size:13px;margin-top:6px;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.grid img,.grid video{width:100%;border-radius:12px;display:block;background:var(--card)}
+.grid img{aspect-ratio:3/4;object-fit:cover}
+.grid.sq img{aspect-ratio:1/1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--card);border:1px solid var(--tan);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+footer{text-align:center;font-size:13px;opacity:.8;padding:0 20px 28px}
