@@ -14,7 +14,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-s
 img,video{max-width:100%;display:block}
 /* HERO */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;
- background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.25) 35%,rgba(0,0,0,.85) 100%),url("images/server-rack-unload.jpg") center/cover no-repeat;padding:24px 20px 36px}
+ background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,.25) 35%,rgba(0,0,0,.85) 100%),url("images/hero-dream-cafe.jpg") center/cover no-repeat;padding:24px 20px 36px}
 .hero-inner{max-width:980px;margin:0 auto;width:100%}
 .profile{display:flex;gap:22px;align-items:center;background:rgba(10,14,20,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .avatar{flex:none;width:132px;height:132px;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,#14b8a6,#0f766e,#5eead4,#14b8a6);box-shadow:0 6px 24px rgba(20,184,166,.45)}
@@ -86,6 +86,9 @@ th{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mu
 .kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0}
 .mbtn.wide{grid-column:1/-1;background:rgba(20,184,166,.28);border-color:rgba(94,234,212,.6)}
 .mbtn.wide b{font-size:1.05rem}
+.shot img{aspect-ratio:auto!important;object-fit:contain!important;background:#fff;cursor:zoom-in}
+.shot.tg img{background:#0e1621}
+.shot{max-width:100%;margin-top:12px}.shot.tg{max-width:340px}
 footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.9rem}
 /* LIGHTBOX */
 #lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
@@ -356,6 +359,7 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
     <tr><td><b>Daon Korean Cafe</b><br>11.11.2026</td><td>POS screen test and printer output after the new setup.</td><td><span class="fixed">BUG FIXED</span> Wrong IP address between the Bar and Cook printers.</td></tr>
     <tr><td><b>So’ Place</b><br>14.11.2026</td><td>System check after maintenance and adaptor replacement.</td><td>Hardware replaced; the system keeps running.</td></tr>
     <tr><td><b>Dream Cafe</b><br>08.12.2026</td><td>Data checked in SQL Server after restore; print test after installing the cashier driver; receipt template; cashier starts a shift after clearing test data.</td><td><span class="pass">PASS</span> Cashier started working after my task was done.</td></tr>
+    <tr><td><b>Koh Slaket</b><br>18.12.2026</td><td>Remote support for a Tender print error on DINEX POS (“network location cannot be reached”); applied the fix and logged the case in the Case Support sheet.</td><td><span class="pass">DONE</span> Case completed; support done the same day.</td></tr>
    </tbody></table></div>
  </article>
 
@@ -391,9 +395,26 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
  </article>
 
  <article class="proj">
+  <h3>Support case log</h3>
+  <h4>DINEX POS: Tender print error · Koh Slaket</h4>
+  <dl class="kv">
+   <dt>Client</dt><dd>Koh Slaket · remote support · 18.12.2026</dd>
+   <dt>System</dt><dd>DINEX POS, Tender window</dd>
+   <dt>Problem</dt><dd>Error when printing at Tender: “Unhandled exception… The network location cannot be reached.”</dd>
+   <dt>Reported</dt><dd>Through the ATech Support Telegram group, 1:16 PM</dd>
+   <dt>Case type</dt><dd>Maintenance · Software · Remote · Priority Normal</dd>
+   <dt>Fix</dt><dd>1. Remote in with AnyDesk and allow permission for everyone in the package, Drive C. 2. Restart the POS once. 3. Run the Shrink SQL and Slow Shift scripts.</dd>
+   <dt>Status</dt><dd><span class="pass">COMPLETED</span> Support done at 4:45 PM.</dd>
+  </dl>
+  <figure class="shot tg"><img loading="lazy" src="images/case-telegram.jpg" alt=""><figcaption>The report in the ATech Support Telegram group (other people’s names hidden).</figcaption></figure>
+  <figure class="shot"><img loading="lazy" src="images/case-sheet-1.jpg" alt=""><figcaption>My case in the Case Support 2026 sheet (circled). Other customers’ cases are hidden.</figcaption></figure>
+  <figure class="shot"><img loading="lazy" src="images/case-sheet-2.jpg" alt=""><figcaption>The same case: date, user and the solution steps I logged.</figcaption></figure>
+ </article>
+
+ <article class="proj">
   <h3>QA skills I practise on the job</h3>
   <div class="skills">
-   <span>Functional testing</span><span>Smoke testing after setup</span><span>Data verification (SQL)</span><span>Hardware &amp; printer testing</span><span>Network / IP &amp; port checks</span><span>Bug reporting</span><span>Root-cause finding</span><span>Test documentation</span><span>Preventive maintenance</span><span>User handover &amp; training</span>
+   <span>Functional testing</span><span>Smoke testing after setup</span><span>Data verification (SQL)</span><span>Hardware &amp; printer testing</span><span>Network / IP &amp; port checks</span><span>Bug reporting</span><span>Remote support (AnyDesk)</span><span>Case logging</span><span>Root-cause finding</span><span>Test documentation</span><span>Preventive maintenance</span><span>User handover &amp; training</span>
   </div>
  </article>
 </section>
