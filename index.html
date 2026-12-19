@@ -353,19 +353,19 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
  <article class="proj">
   <h3>Test evidence by project</h3>
   <div class="tbl"><table>
-   <thead><tr><th>Project</th><th>What I tested</th><th>Result</th></tr></thead>
+   <thead><tr><th>Date</th><th>Project</th><th>What I tested</th><th>Result</th></tr></thead>
    <tbody>
-    <tr><td><b>Monthly Maintenance Checklist</b><br>Oct–Dec 2026</td><td>POS computers, printers, network, UPS and cables; free disk space; receipt printer test page and IP port; connection to the central server.</td><td>Each visit logged in the case log and reported as done.</td></tr>
-    <tr><td><b>Daon Korean Cafe</b><br>11.11.2026</td><td>POS screen test and printer output after the new setup.</td><td><span class="fixed">BUG FIXED</span> Wrong IP address between the Bar and Cook printers.</td></tr>
-    <tr><td><b>So’ Place</b><br>14.11.2026</td><td>System check after maintenance and adaptor replacement.</td><td>Hardware replaced; the system keeps running.</td></tr>
-    <tr><td><b>Dream Cafe</b><br>08.12.2026</td><td>Data checked in SQL Server after restore; print test after installing the cashier driver; receipt template; cashier starts a shift after clearing test data.</td><td><span class="pass">PASS</span> Cashier started working after my task was done.</td></tr>
-    <tr><td><b>Koh Slaket</b><br>18.12.2026</td><td>Remote support for a Tender print error on DINEX POS (“network location cannot be reached”); applied the fix and logged the case in the Case Support sheet.</td><td><span class="pass">DONE</span> Case completed; support done the same day.</td></tr>
+    <tr><td style="white-space:nowrap">Oct–Dec 2026</td><td><b>Monthly Maintenance Checklist</b></td><td>POS computers, printers, network, UPS and cables; free disk space; receipt printer test page and IP port; connection to the central server.</td><td>Each visit logged in the case log and reported as done.</td></tr>
+    <tr><td style="white-space:nowrap">11.11.2026</td><td><b>Daon Korean Cafe</b></td><td>POS screen test and printer output after the new setup.</td><td><span class="fixed">BUG FIXED</span> Wrong IP address between the Bar and Cook printers.</td></tr>
+    <tr><td style="white-space:nowrap">14.11.2026</td><td><b>So’ Place</b></td><td>System check after maintenance and adaptor replacement.</td><td>Hardware replaced; the system keeps running.</td></tr>
+    <tr><td style="white-space:nowrap">08.12.2026</td><td><b>Dream Cafe</b></td><td>Data checked in SQL Server after restore; print test after installing the cashier driver; receipt template; cashier starts a shift after clearing test data.</td><td><span class="pass">PASS</span> Cashier started working after my task was done.</td></tr>
+    <tr><td style="white-space:nowrap">18.12.2026</td><td><b>Koh Slaket</b></td><td>Remote support for a Tender print error on DINEX POS (“network location cannot be reached”); applied the fix and logged the case in the Case Support sheet.</td><td><span class="pass">DONE</span> Case completed; support done the same day.</td></tr>
    </tbody></table></div>
  </article>
 
  <article class="proj">
   <h3>Sample test cases</h3>
-  <h4>Dream Cafe · 08.12.2026</h4>
+  <h4>08.12.2026 · Dream Cafe</h4>
   <div class="tbl"><table>
    <thead><tr><th>ID</th><th>Test case</th><th>Steps</th><th>Expected</th><th>Actual</th><th>Status</th></tr></thead>
    <tbody>
@@ -382,9 +382,9 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 
  <article class="proj">
   <h3>Sample bug report</h3>
-  <h4>Printer prints to the wrong station</h4>
+  <h4>11.11.2026 · Printer prints to the wrong station</h4>
   <dl class="kv">
-   <dt>Project</dt><dd>Daon Korean Cafe · 11.11.2026</dd>
+   <dt>Project</dt><dd>Daon Korean Cafe</dd>
    <dt>System</dt><dd>Dinex POS with Bar and Cook receipt printers</dd>
    <dt>Problem</dt><dd>Printer problem between the Bar and Cook printers.</dd>
    <dt>Root cause</dt><dd>Wrong IP address on the printers.</dd>
@@ -396,9 +396,9 @@ footer{max-width:980px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font
 
  <article class="proj">
   <h3>Support case log</h3>
-  <h4>DINEX POS: Tender print error · Koh Slaket</h4>
+  <h4>18.12.2026 · DINEX POS Tender print error, Koh Slaket</h4>
   <dl class="kv">
-   <dt>Client</dt><dd>Koh Slaket · remote support · 18.12.2026</dd>
+   <dt>Client</dt><dd>Koh Slaket · remote support</dd>
    <dt>System</dt><dd>DINEX POS, Tender window</dd>
    <dt>Problem</dt><dd>Error when printing at Tender: “Unhandled exception… The network location cannot be reached.”</dd>
    <dt>Reported</dt><dd>Through the ATech Support Telegram group, 1:16 PM</dd>
